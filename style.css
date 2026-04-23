@@ -1,0 +1,474 @@
+/* ══════════════════════════════════════════
+   TEF SCOPE — Portal de Acesso
+   style.css
+   ══════════════════════════════════════════ */
+
+:root {
+  --bg:       #0a0e17;
+  --surface:  #111827;
+  --surface2: #1a2235;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.13);
+  --accent:   #00e5a0;
+  --accent2:  #00b87a;
+  --text:     #f0f4ff;
+  --muted:    #6b7a99;
+  --danger:   #ff4d6d;
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Ambient glow background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,229,160,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 80%, rgba(0,100,255,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+
+/* ══════════════════════════════════════════
+   COMPONENTES COMPARTILHADOS
+   ══════════════════════════════════════════ */
+
+.logo-icon {
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  display: block;
+}
+
+.logo-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ══════════════════════════════════════════
+   TELA DE LOGIN
+   ══════════════════════════════════════════ */
+
+#login-screen {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2.5rem;
+}
+
+.logo-row .logo-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.logo-row .logo-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Card de login */
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.login-card h1 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.login-card > p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.pin-row {
+  margin-bottom: 1.5rem;
+}
+
+.pin-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 22px;
+  letter-spacing: 6px;
+  text-align: center;
+  padding: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pin-input:focus {
+  border-color: var(--accent);
+}
+
+.pin-input.error {
+  border-color: var(--danger);
+  animation: shake 0.3s ease;
+}
+
+.btn-entrar {
+  width: 100%;
+  background: var(--accent);
+  color: #0a0e17;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-entrar:hover  { background: var(--accent2); }
+.btn-entrar:active { transform: scale(0.98); }
+
+.error-msg {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 10px;
+  text-align: center;
+  min-height: 18px;
+}
+
+
+/* ══════════════════════════════════════════
+   TELA PRINCIPAL
+   ══════════════════════════════════════════ */
+
+#main-screen {
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-logo .logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.topbar-logo .logo-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.topbar-logo span {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.btn-sair {
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-sair:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* Card do código */
+.code-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha decorativa no topo */
+.code-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.code-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.code-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 10px;
+  margin-bottom: 1.5rem;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.code-value.loading {
+  color: var(--muted);
+  animation: pulse 1.2s ease infinite;
+}
+
+.code-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meta-item {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meta-item span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Badges de status */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 99px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.status-badge.ativo {
+  background: rgba(0,229,160,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(0,229,160,0.25);
+}
+
+.status-badge.vazio {
+  background: rgba(107,122,153,0.1);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1.5s ease infinite;
+}
+
+/* Botão copiar */
+.btn-copiar {
+  width: 100%;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-copiar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-copiar:not(:disabled):hover {
+  background: rgba(0,229,160,0.08);
+  border-color: rgba(0,229,160,0.3);
+  color: var(--accent);
+}
+
+.btn-copiar.copied {
+  background: rgba(0,229,160,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Info card */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.info-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: rgba(0,229,160,0.08);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.info-text {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-text strong {
+  color: var(--text);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.info-text p {
+  color: var(--muted);
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.refresh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 2s ease infinite;
+}
+
+
+/* ══════════════════════════════════════════
+   ANIMAÇÕES
+   ══════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
